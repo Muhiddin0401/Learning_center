@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O‘quv markazi</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2340;--bg:#f3f5f9;--line:#dfe3ec;--mut:#6b7390;--ac:#2f4bdb;--ok:#1f9d6b;--wn:#c98a00;--bad:#d64545}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#e8ebf7;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+aside b{font-size:18px;padding:0 10px 18px}
+aside button{background:none;border:0;text-align:left;padding:10px;border-radius:8px;color:inherit;cursor:pointer}
+aside button[aria-current]{background:#fff;color:var(--ink);font-weight:700}
+.who{margin-top:auto;font-size:13px;padding:10px;display:grid;gap:6px}
+.who button{border:1px solid #ffffff55;text-align:center}
+main{padding:28px;max-width:1100px;width:100%}
+h1{font-size:24px;margin:0 0 18px}
+.mut{color:var(--mut)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mut);font-weight:500}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:500}
+.btn.g{background:#e8ecfa;color:var(--ac)}
+.btn.d{background:#fdeaea;color:var(--bad)}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.row{display:flex;gap:6px}
+dialog{border:0;border-radius:14px;padding:22px;width:min(460px,92vw)}
+dialog::backdrop{background:#1b234088}
+dialog h2{margin:0 0 6px;font-size:18px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+select[multiple]{min-height:96px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left;cursor:pointer}
+.chip small{display:block;font-weight:700}
+.chip[data-s=p]{border-color:var(--ok);background:#e9f7f1}.chip[data-s=p] small{color:var(--ok)}
+.chip[data-s=e]{border-color:var(--wn);background:#fdf5df}.chip[data-s=e] small{color:var(--wn)}
+.chip[data-s=a]{border-color:var(--bad);background:#fdeeee}.chip[data-s=a] small{color:var(--bad)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.cols h3{font-size:15px;margin:0 0 8px}
+.cols ul{margin:0;padding:12px 12px 12px 30px;background:#fff;border:1px solid var(--line);border-radius:10px;min-height:60px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;max-width:92vw;z-index:9}
+.toast.err{background:var(--bad)}
+.empty{padding:28px;color:var(--mut);text-align:center}
+details{margin-top:14px;font-size:13px}
+.in{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.in>div{flex:1;min-width:140px}
+@media(max-width:760px){
+.app{grid-template-columns:1fr}
+aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}
+aside b{padding:0 8px 0 0}
+.who{margin:0 0 0 auto;display:flex;align-items:center}
+main{padding:16px}.cols{grid-template-columns:1fr}
+}
+
+.split{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.brand{background:var(--ink);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.brand b{font-size:30px;letter-spacing:-.01em}
+.brand p{color:#b9c0dd;max-width:30ch;font-size:17px;margin:10px 0 0}
+.dots{display:grid;grid-template-columns:repeat(8,34px);gap:10px}
+.dots i{width:34px;height:34px;border-radius:10px;background:#ffffff14}
+.dots i[data-s=p]{background:var(--ok)}.dots i[data-s=e]{background:var(--wn)}.dots i[data-s=a]{background:var(--bad)}
+.pane{display:grid;place-items:center;padding:32px;background:#fff}
+.pane form{width:min(360px,100%)}
+.pane h2{font-size:26px;margin:0 0 4px}
+.pane input{height:46px}
+.pane .acts{margin-top:22px}.pane .acts .btn{width:100%;height:46px}
+main{padding:32px 36px}
+h1{font-size:26px;letter-spacing:-.01em}
+.wrap{box-shadow:0 1px 2px #1b23400d}
+th{background:#f7f8fc;padding:12px 14px}
+td{padding:12px 14px}
+tbody tr:hover{background:#f7f8fc}
+aside{padding:24px 14px}
+aside b{font-size:19px;padding:0 10px 22px}
+aside button{padding:11px 12px;transition:background .15s}
+aside button:hover:not([aria-current]){background:#ffffff1a}
+.btn{border-radius:9px;transition:filter .15s}.btn:hover{filter:brightness(.93)}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 3px #2f4bdb26}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:12px;padding:16px 18px}
+.stat span{display:block;color:var(--mut);font-size:13px}.stat b{font-size:28px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.brand{padding:24px;gap:16px}.dots{display:none}.stats{grid-template-columns:1fr}main{padding:16px}}
+
+:root{--bg:#f4f6fb}
+main{max-width:1180px}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brandrow{display:flex;align-items:center;gap:10px;padding:0 8px 24px}
+.brandrow b{padding:0;font-size:18px}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--ac);display:grid;place-items:center;font-style:normal;font-weight:700}
+aside button{display:flex;align-items:center;gap:11px}
+.who{border-top:1px solid #ffffff22;padding:16px 8px 4px;gap:12px}
+.me{display:flex;gap:10px;align-items:center}
+.me small{display:block;opacity:.7}
+.un{display:block;font-weight:500}
+.who .out{background:none;border:1px solid #ffffff44;border-radius:9px;padding:8px;color:inherit;cursor:pointer;justify-content:center}
+.who .out:hover{background:#ffffff1a}
+.av{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.nm{display:flex;align-items:center;gap:12px}
+.nm small{display:block;color:var(--mut)}
+.pill{display:inline-block;padding:2px 11px;border-radius:99px;background:#eef0f7;font-size:13px}
+.pill.ok{background:#e4f5ee;color:var(--ok)}.pill.ac{background:#e8ecfa;color:var(--ac)}
+.row.wr{flex-wrap:wrap}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.ph h1{margin:0}
+td .btn{padding:6px 12px;font-size:14px}
+.stat{display:flex;justify-content:space-between;align-items:center;border-left:1px solid var(--line)}
+.stat i{width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+.stat .ico{width:22px;height:22px}
+dialog{box-shadow:0 24px 60px #1b234050}
+@media(max-width:760px){.who{border:0;padding:0}.brandrow{padding:0 8px 0 0}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const ST=(()=>{try{return localStorage}catch{return null}})();
+const get=k=>{try{return ST.getItem(k)}catch{return null}};
+const put=(k,v)=>{try{v==null?ST.removeItem(k):ST.setItem(k,v)}catch{}};
+const S={api:get('api')||'https://learning-center-backend-50a3251a486d.herokuapp.com',tok:get('tok'),ref:get('ref'),me:null};
+const root=document.getElementById('root');
+
+const h=(t,a={},...c)=>{
+  const e=document.createElement(t);
+  for(const k in a){
+    const v=a[k];
+    if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+    else if(k==='class')e.className=v;
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v);
+  }
+  c.flat(Infinity).forEach(x=>{if(x!==false&&x!=null)e.append(x.nodeType?x:document.createTextNode(x))});
+  return e;
+};
+const toast=(m,err)=>{const t=h('div',{class:'toast'+(err?' err':''),role:'status'},m);document.body.append(t);setTimeout(()=>t.remove(),3600)};
+const msg=d=>!d?'':typeof d==='string'?d:d.detail||d.error||Object.entries(d).map(([k,v])=>k+': '+(typeof v==='object'&&!Array.isArray(v)?msg(v):v)).join('; ');
+const netErr=x=>x.message==='Failed to fetch'?'Serverga ulanib bo‘lmadi. API manzilini va backenddagi CORS sozlamasini tekshiring.':x.message;
+
+async function req(p,m,b){
+  return fetch(S.api+p,{method:m,body:b?JSON.stringify(b):undefined,headers:{'Content-Type':'application/json',...(S.tok?{Authorization:'Bearer '+S.tok}:{})}});
+}
+async function api(p,m='GET',b){
+  let r=await req(p,m,b);
+  if(r.status===401&&S.ref){
+    const t=await fetch(S.api+'/token/refresh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh:S.ref})});
+    if(!t.ok){logout();throw new Error('Sessiya tugadi, qayta kiring')}
+    S.tok=(await t.json()).access;put('tok',S.tok);
+    r=await req(p,m,b);
+  }
+  const d=r.status===204?null:await r.json().catch(()=>null);
+  if(!r.ok)throw Object.assign(new Error(msg(d)||'Xatolik '+r.status),{status:r.status});
+  return d;
+}
+function logout(){S.tok=S.ref=S.me=null;put('tok');put('ref');login()}
+
+/* ---------- Kirish ---------- */
+const brandPane=()=>{const c=['n','n','p','n','e','a','n','p'];return h('section',{class:'brand'},
+  h('div',{class:'dots','aria-hidden':'true'},Array.from({length:40},(_,i)=>h('i',{'data-s':c[(i*5+Math.floor(i/8)*3)%8]}))),
+  h('div',{},h('b',{},'O‘quv markazi'),h('p',{},'Talabalar, guruhlar, davomat va to‘lovlar bir joyda.')))};
+function login(){
+  root.replaceChildren(h('div',{class:'split'},brandPane(),h('section',{class:'pane'},h('form',{onsubmit:async e=>{
+    e.preventDefault();
+    const f=new FormData(e.target);
+    S.api=f.get('api').trim().replace(/\/$/,'');put('api',S.api);
+    try{
+      const r=await fetch(S.api+'/token/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone_number:f.get('ph').trim(),password:f.get('pw')})});
+      const d=await r.json();
+      if(!r.ok)throw new Error('Telefon raqam yoki parol noto‘g‘ri');
+      S.tok=d.access;S.ref=d.refresh;put('tok',S.tok);put('ref',S.ref);
+      await boot();
+    }catch(x){toast(netErr(x),1)}
+  }},
+    h('h2',{},'Hisobingizga kiring'),
+    h('p',{class:'mut'},'Telefon raqam va parolingizni kiriting'),
+    h('label',{for:'ph'},'Telefon raqam'),h('input',{id:'ph',name:'ph',placeholder:'+998901234567',required:true,autocomplete:'username'}),
+    h('label',{for:'pw'},'Parol'),h('input',{id:'pw',name:'pw',type:'password',required:true,autocomplete:'current-password'}),
+    h('div',{class:'acts'},h('button',{class:'btn'},'Kirish')),
+    h('details',{},h('summary',{},'Server manzili'),h('input',{name:'api',value:S.api,'aria-label':'API manzili'}))
+  ))));
+}
+async function boot(){
+  try{
+    const uid=JSON.parse(atob(S.tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).user_id;
+    try{S.me=await api('/me/')}catch{S.me=await api('/users/'+uid+'/')}
+  }catch(x){toast('Rolingizni aniqlab bo‘lmadi. O‘qituvchi va talaba uchun backendga /me/ endpoint qo‘shilishi kerak (backend_patch.md).',1);return logout()}
+  shell();
+}
+
+/* ---------- Umumiy yordamchilar ---------- */
+const table=(cols,rows)=>rows.length?h('div',{class:'wrap'},h('table',{},
+  h('thead',{},h('tr',{},cols.map(c=>h('th',{},c[0])))),
+  h('tbody',{},rows.map(r=>h('tr',{},cols.map(c=>h('td',{},c[1](r))))))
+)):h('div',{class:'empty'},'Hozircha ma‘lumot yo‘q');
+
+function dlg(title,fields,ok,label='Saqlash'){
+  const d=h('dialog',{});
+  const f=h('form',{method:'dialog',onsubmit:async e=>{
+    e.preventDefault();
+    const fd=new FormData(f);const v={};
+    fields.forEach(x=>v[x.n]=x.m?fd.getAll(x.n):fd.get(x.n));
+    try{await ok(v);d.close();d.remove()}catch(x){toast(netErr(x),1)}
+  }},h('h2',{},title),
+    fields.map(x=>[h('label',{for:'f_'+x.n},x.l),
+      x.o?h('select',{id:'f_'+x.n,name:x.n,multiple:!!x.m,required:x.r!==false},x.o.map(o=>h('option',{value:o[0],selected:Array.isArray(x.v)?x.v.map(String).includes(String(o[0])):x.v==o[0]},o[1])))
+      :x.t==='area'?h('textarea',{id:'f_'+x.n,name:x.n,rows:3,required:!!x.r})
+      :h('input',{id:'f_'+x.n,name:x.n,type:x.t||'text',value:x.v||'',required:x.r!==false&&x.t!=='opt',placeholder:x.p||''})]),
+    h('div',{class:'acts'},h('button',{type:'button',class:'btn g',onclick:()=>{d.close();d.remove()}},'Bekor qilish'),h('button',{class:'btn'},label)));
+  d.append(f);document.body.append(d);d.showModal();
+}
+const IC={dash:'M4 20V10M10 20V4M16 20v-7M22 20H2',students:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',teachers:'M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z',groups:'M17 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M10 11a4 4 0 100-8 4 4 0 000 8zM21 20v-1a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8',att:'M22 11.1V12a10 10 0 11-5.9-9.1M22 4L12 14l-3-3',pay:'M2 6h20v12H2zM2 10h20',hw:'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6'};IC.tgroups=IC.groups;
+const ico=k=>{const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ico');s.setAttribute('aria-hidden','true');p.setAttribute('d',IC[k]);s.append(p);return s};
+const COL=['#2f4bdb','#1f9d6b','#c98a00','#d64545','#7a4bd1','#0f8aa3'];
+const av=n=>{n=String(n||'?');return h('span',{class:'av',style:'background:'+COL[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length]},n[0].toUpperCase())};
+const nm=(n,sub)=>h('div',{class:'nm'},av(n),h('div',{},h('div',{},n),sub?h('small',{},sub):false));
+const pill=(x,c='')=>h('span',{class:'pill '+c},x);
+const today=()=>new Date().toISOString().slice(0,10);
+const ids=a=>a.map(Number);
+
+/* ---------- Bo‘limlar ---------- */
+const V={};
+
+V.dash=async el=>{
+  const [st,te,gr]=await Promise.all([api('/students/'),api('/teachers/'),api('/groups/')]);
+  const out=h('div',{});
+  const d0=new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+  el.append(
+    h('div',{class:'stats'},[['Talabalar',st.length,'#2f4bdb','students'],['O‘qituvchilar',te.length,'#1f9d6b','teachers'],['Guruhlar',gr.length,'#c98a00','groups']].map(([l,n,c,i])=>h('div',{class:'stat'},h('div',{},h('span',{},l),h('b',{},n)),h('i',{style:'color:'+c+';background:'+c+'1f'},ico(i))))),
+    h('form',{class:'in',onsubmit:async e=>{
+      e.preventDefault();const f=new FormData(e.target);
+      try{
+        const r=await api('/students/statisics/','POST',{start_date:f.get('a'),end_date:f.get('b')});
+        const col=(t,l)=>h('div',{},h('h3',{},`${t}: ${l.length}`),h('ul',{},l.length?l.map(s=>h('li',{},s.username)):h('span',{class:'mut'},'Yo‘q')));
+        out.replaceChildren(h('div',{class:'cols'},col('Yangi qo‘shilgan',r.newly_added),col('Bitirganlar',r.graduated),col('O‘qiyotganlar',r.current_students)));
+      }catch(x){toast(netErr(x),1)}
+    }},
+      h('div',{},h('label',{for:'a'},'Boshlanish sanasi'),h('input',{id:'a',name:'a',type:'date',value:d0,required:true})),
+      h('div',{},h('label',{for:'b'},'Tugash sanasi'),h('input',{id:'b',name:'b',type:'date',value:today(),required:true})),
+      h('button',{class:'btn'},'Ko‘rsatish')),
+    out);
+};
+
+V.students=async el=>{
+  const [st,gr]=await Promise.all([api('/students/'),api('/groups/')]);
+  const gn=id=>gr.find(x=>x.id===id)?.title||id;
+  const go=gr.map(g=>[g.id,g.title]);
+  el.append(
+    h('div',{class:'bar'},h('span',{class:'mut'},`${st.length} ta talaba`),h('button',{class:'btn',onclick:()=>dlg('Talaba qo‘shish',[
+      {n:'username',l:'Ism'},{n:'phone',l:'Telefon raqam',p:'+998901234567'},{n:'pw',l:'Parol',t:'password'},
+      {n:'group',l:'Guruhlar (bir nechta tanlash mumkin)',o:go,m:true},
+      {n:'line',l:'O‘qish shakli',o:[['false','Oflayn'],['true','Onlayn']]},
+      {n:'desc',l:'Izoh',t:'opt'}],
+      async v=>{await api('/students/','POST',{user:{username:v.username,phone_number:v.phone,password:v.pw,is_student:true},group:ids(v.group),is_line:v.line==='true',descriptions:v.desc||null});toast('Talaba qo‘shildi');nav('students')})},'Talaba qo‘shish')),
+    table([['Talaba',s=>nm(s.user.username,s.user.phone_number)],['Guruhlar',s=>h('div',{class:'row wr'},s.group.map(id=>pill(gn(id))))],['Shakl',s=>pill(s.is_line?'Onlayn':'Oflayn',s.is_line?'ok':'')],
+      ['',s=>h('div',{class:'row'},h('button',{class:'btn g',onclick:()=>dlg('Guruhlar: '+s.user.username,[{n:'g',l:'Guruhlar (bir nechta tanlash mumkin)',o:go,m:true,v:s.group}],async v=>{await api(`/students/${s.id}/`,'PATCH',{group:ids(v.g)});toast('Guruhlar yangilandi');nav('students')})},'Guruhlar'),
+        h('button',{class:'btn g',onclick:()=>dlg('To‘lov: '+s.user.username,[{n:'amount',l:'Summa',t:'number'},{n:'date',l:'Sana',t:'date',v:today()},{n:'paid',l:'Holati',o:[['true','To‘langan'],['false','To‘lanmagan']]}],
+          async v=>{await api(`/students/${s.id}/save_payments/`,'POST',{amount:v.amount,date:v.date,is_paid:v.paid==='true'});toast('To‘lov saqlandi')})},'To‘lov'),
+        h('button',{class:'btn d',onclick:async()=>{if(confirm(s.user.username+' o‘chirilsinmi?')){try{await api(`/students/${s.id}/`,'DELETE');toast('O‘chirildi');nav('students')}catch(x){toast(netErr(x),1)}}}},'O‘chirish'))]],st));
+};
+
+V.teachers=async el=>{
+  const [te,gr]=await Promise.all([api('/teachers/'),api('/groups/')]);
+  const opt=p=>api(p).then(r=>r.map(x=>[x.id,x.title])).catch(()=>[]);
+  const assign=t=>dlg('Guruhlar: '+t.user.username,[{n:'g',l:'Guruhlar (bir nechta tanlash mumkin)',o:gr.map(g=>[g.id,g.title]),m:true,v:gr.filter(g=>g.teacher.includes(t.id)).map(g=>g.id),r:false}],
+    async v=>{const want=ids(v.g);for(const g of gr){const has=g.teacher.includes(t.id),w=want.includes(g.id);if(has!==w)await api(`/groups/${g.id}/`,'PATCH',{teacher:w?[...g.teacher,t.id]:g.teacher.filter(x=>x!==t.id)})}toast('Guruhlar yangilandi');nav('teachers')});
+  el.append(
+    h('div',{class:'bar'},h('span',{class:'mut'},`${te.length} ta o‘qituvchi`),h('button',{class:'btn',onclick:async()=>{
+      const [dp,cs]=await Promise.all([opt('/departments/'),opt('/courses/')]);
+      if(!dp.length||!cs.length)return toast('Bo‘limlar yoki kurslar topilmadi. Backendda /departments/ va /courses/ yo‘llarini yoqing (backend_patch.md).',1);
+      dlg('O‘qituvchi qo‘shish',[{n:'username',l:'Ism'},{n:'phone',l:'Telefon raqam',p:'+998901234567'},{n:'pw',l:'Parol',t:'password'},
+        {n:'dep',l:'Bo‘limlar',o:dp,m:true},{n:'crs',l:'Kurslar',o:cs,m:true},{n:'grp',l:'Guruhlar (ixtiyoriy)',o:gr.map(g=>[g.id,g.title]),m:true,r:false},{n:'desc',l:'Izoh',t:'opt'}],
+        async v=>{const nt=await api('/teachers/','POST',{user:{username:v.username,phone_number:v.phone,password:v.pw,is_teacher:true},departments:ids(v.dep),course:ids(v.crs),descriptions:v.desc||null});for(const id of ids(v.grp)){const g=gr.find(x=>x.id===id);await api(`/groups/${id}/`,'PATCH',{teacher:[...g.teacher,nt.id]})}toast('O‘qituvchi qo‘shildi');nav('teachers')});
+    }},'O‘qituvchi qo‘shish')),
+    table([['O‘qituvchi',t=>nm(t.user.username,t.user.phone_number)],['Guruhlar',t=>h('div',{class:'row wr'},gr.filter(g=>g.teacher.includes(t.id)).map(g=>pill(g.title)))],['Izoh',t=>t.descriptions||'—'],
+      ['',t=>h('div',{class:'row'},h('button',{class:'btn g',onclick:()=>assign(t)},'Guruhlar'),h('button',{class:'btn d',onclick:async()=>{if(confirm(t.user.username+' o‘chirilsinmi?')){try{await api(`/teachers/${t.id}/`,'DELETE');toast('O‘chirildi');nav('teachers')}catch(x){toast(netErr(x),1)}}}},'O‘chirish'))]],te));
+};
+
+V.groups=async el=>{
+  const [gr,te,cs]=await Promise.all([api('/groups/'),api('/teachers/'),api('/courses/').catch(()=>[])]);
+  const tn=id=>te.find(t=>t.id===id)?.user.username||id;
+  const cn=id=>cs.find(c=>c.id===id)?.title||id;
+  const gform=async g=>{
+    const [tb,rm]=await Promise.all([api('/tables/').catch(()=>[]),api('/rooms/').catch(()=>[])]);
+    if(!cs.length||!tb.length)return toast('Kurslar yoki dars jadvallari topilmadi. Backendda /courses/ va /tables/ yo‘llarini yoqing, jadvalni esa admin panelda (/admin/) yarating.',1);
+    const rn=id=>rm.find(r=>r.id===id)?.title||'';
+    dlg(g?'Guruhni tahrirlash':'Guruh qo‘shish',[
+      {n:'title',l:'Guruh nomi',v:g?.title},
+      {n:'course',l:'Kurs',o:cs.map(c=>[c.id,c.title]),v:g?.course},
+      {n:'teacher',l:'O‘qituvchilar (kamida bittasi)',o:te.map(x=>[x.id,x.user.username]),m:true,v:g?.teacher},
+      {n:'table',l:'Dars vaqti',o:tb.map(x=>[x.id,`${x.start_time.slice(0,5)}–${x.end_time.slice(0,5)} ${rn(x.room)}`]),v:g?.table},
+      {n:'start',l:'Boshlanish sanasi',t:'date',v:g?.start_date||today()},
+      {n:'end',l:'Tugash sanasi',t:'date',v:g?.end_date}],
+      async v=>{await api(g?`/groups/${g.id}/`:'/groups/',g?'PATCH':'POST',{title:v.title,course:+v.course,teacher:ids(v.teacher),table:+v.table,start_date:v.start,end_date:v.end});toast('Saqlandi');nav('groups')});
+  };
+  el.append(h('div',{class:'bar'},h('span',{class:'mut'},`${gr.length} ta guruh`),h('button',{class:'btn',onclick:()=>gform()},'Guruh qo‘shish')),
+    table([['Guruh',g=>h('b',{},g.title)],['Kurs',g=>pill(cn(g.course),'ac')],['O‘qituvchilar',g=>g.teacher.map(tn).join(', ')],['Davomiyligi',g=>g.start_date+' — '+g.end_date],['',g=>h('div',{class:'row'},h('button',{class:'btn g',onclick:()=>gform(g)},'Tahrirlash'),h('button',{class:'btn d',onclick:async()=>{if(confirm(g.title+' o‘chirilsinmi?')){try{await api(`/groups/${g.id}/`,'DELETE');toast('O‘chirildi');nav('groups')}catch(x){toast(netErr(x),1)}}}},'O‘chirish'))]],gr));
+};
+
+/* O‘qituvchi */
+V.tgroups=async el=>{
+  const tid=S.me.teacher_id;
+  if(!tid)return el.append(h('div',{class:'empty'},'O‘qituvchi profili topilmadi'));
+  const gr=await api(`/teachers/${tid}/groups/`);
+  const box=h('div',{});
+  el.append(box);
+  const list=()=>box.replaceChildren(table([['Guruh',g=>g.title],['Boshlanishi',g=>g.start_date],['Tugashi',g=>g.end_date],
+    ['',g=>h('div',{class:'row'},
+      h('button',{class:'btn',onclick:()=>attend(g)},'Yo‘qlama'),
+      h('button',{class:'btn g',onclick:()=>dlg('Vazifa: '+g.title,[{n:'title',l:'Vazifa nomi'},{n:'desc',l:'Vazifa matni',t:'area',r:true},{n:'due',l:'Topshirish muddati',t:'date'}],
+        async v=>{await api('/teachers/create_assignment/','POST',{group:g.id,title:v.title,descriptions:v.desc,due_date:v.due});toast('Vazifa berildi')})},'Vazifa berish'))]],gr));
+  const attend=async g=>{
+    const st=await api(`/groups/${g.id}/students/`);
+    const state={};st.forEach(s=>state[s.id]='a');
+    const L={a:'Kelmadi',p:'Keldi',e:'Sababli'},nx={a:'p',p:'e',e:'a'};
+    const chips=h('div',{class:'chips'},st.map(s=>h('button',{type:'button',class:'chip','data-s':'a',onclick:ev=>{
+      const b=ev.currentTarget;state[s.id]=nx[state[s.id]];b.dataset.s=state[s.id];b.lastChild.textContent=L[state[s.id]]}},
+      s.user.username,h('small',{},L.a))));
+    box.replaceChildren(
+      h('div',{class:'bar'},h('b',{},g.title+' — yo‘qlama'),h('span',{class:'mut'},'Talabaga bosib holatini almashtiring')),
+      st.length?chips:h('div',{class:'empty'},'Guruhda talaba yo‘q'),
+      h('div',{class:'row'},h('button',{class:'btn g',onclick:list},'Orqaga'),
+        h('button',{class:'btn',onclick:async()=>{
+          const k=c=>Object.keys(state).filter(i=>state[i]===c).map(Number);
+          try{await api(`/teachers/${tid}/mark_attendance/`,'POST',{group:g.id,attendance_list:{present:k('p'),excused:k('e')}});toast('Yo‘qlama saqlandi');list()}catch(x){toast(netErr(x),1)}}},'Yo‘qlamani saqlash')));
+  };
+  list();
+};
+
+/* Talaba */
+const mine=async(el,path,cols)=>{
+  const sid=S.me.student_id;
+  if(!sid)return el.append(h('div',{class:'empty'},'Talaba profili topilmadi'));
+  el.append(table(cols,await api(`/students/${sid}/${path}/`)));
+};
+V.att=el=>mine(el,'attendance',[['Sana',a=>a.date],['Holat',a=>a.is_present?'Keldi':a.is_excused?'Sababli kelmadi':'Kelmadi']]);
+V.pay=el=>mine(el,'payments',[['Sana',p=>p.date],['Summa',p=>Number(p.amount).toLocaleString('uz-UZ')+' so‘m'],['Holat',p=>p.is_paid?'To‘langan':'To‘lanmagan']]);
+V.hw=el=>mine(el,'assignment',[['Vazifa',a=>a.title],['Matn',a=>a.descriptions],['Muddat',a=>a.due_date]]);
+
+/* ---------- Asosiy qobiq ---------- */
+const NAV={
+  admin:[['dash','Statistika'],['students','Talabalar'],['teachers','O‘qituvchilar'],['groups','Guruhlar']],
+  teacher:[['tgroups','Guruhlarim']],
+  student:[['att','Davomat'],['pay','To‘lovlar'],['hw','Uyga vazifa']]
+};
+let role,cur;
+function shell(){
+  const m=S.me;
+  role=(m.is_admin||m.is_staff)?'admin':m.is_teacher?'teacher':'student';
+  root.replaceChildren(h('div',{class:'app'},
+    h('aside',{id:'side'},h('div',{class:'brandrow'},h('i',{class:'mark'},'O'),h('b',{},'O‘quv markazi')),
+      NAV[role].map(n=>h('button',{'data-k':n[0],onclick:()=>nav(n[0])},ico(n[0]),n[1])),
+      h('div',{class:'who'},h('div',{class:'me'},av(m.username),h('div',{},h('span',{class:'un'},m.username),h('small',{},{admin:'Administrator',teacher:'O‘qituvchi',student:'Talaba'}[role]))),h('button',{class:'out',onclick:logout},'Chiqish'))),
+    h('main',{id:'main'})));
+  nav(NAV[role][0][0]);
+}
+async function nav(k){
+  cur=k;
+  document.querySelectorAll('#side [data-k]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.k===k));
+  const title=NAV[role].find(n=>n[0]===k)[1];
+  const el=h('div',{});
+  document.getElementById('main').replaceChildren(h('header',{class:'ph'},h('h1',{},title),h('span',{class:'mut'},new Date().toLocaleDateString('uz-UZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))),el);
+  try{await V[k](el)}catch(x){
+    if(cur!==k)return;
+    el.append(h('div',{class:'empty'},x.status===404?'Bu bo‘lim uchun backendda endpoint topilmadi (backend_patch.md).':x.status===403?'Bu bo‘limni ko‘rishga ruxsatingiz yo‘q.':'Yuklab bo‘lmadi: '+netErr(x)));
+  }
+}
+
+S.tok?boot():login();
+</script>
+</body>
+</html>

@@ -21,6 +21,14 @@ class GroupStudentViewSet(ModelViewSet):
     serializer_class = GroupStudentSerializer  # GroupStudent uchun serializer
     permission_classes = [IsAuthenticated, IsAdminOrStaff]  # Bu ViewSet uchun ruxsati borlar
 
+    @action(detail=True, methods=['get'],
+            permission_classes=[IsAuthenticated, IsAdminOrStaff | IsTeacher])
+    def students(self, request, pk=None):
+        group = self.get_object()
+        u = request.user
+        if not (u.is_admin or u.is_staff) and not group.teacher.filter(user=u).exists():
+            return Response({"error": "Bu guruh sizga tegishli emas"}, status=403)
+        return Response(StudentSerializer(Student.objects.filter(group=group), many=True).data)
 
 # Day uchun
 class DayViewSet(ModelViewSet):

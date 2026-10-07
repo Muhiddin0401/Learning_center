@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',  # JWT autentifikatsiyasi uchun
     'drf_yasg',  # Swagger dokumentatsiyasi uchun
     'app',  # Sizning app nomingiz
+    'corsheaders',
 ]
 
 REST_FRAMEWORK = {
@@ -61,7 +62,7 @@ SIMPLE_JWT = {
 }
 
 AUTH_USER_MODEL = 'app.User'  # Maxsus User modelini aniqlash (app.User)
-
+CORS_ALLOWED_ORIGINS = ['http://localhost:5500', 'http://127.0.0.1:5500']
 
 SWAGGER_SETTINGS = {
     'SECURITY_DEFINITIONS': {
@@ -75,6 +76,7 @@ SWAGGER_SETTINGS = {
 }
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
