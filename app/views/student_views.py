@@ -5,6 +5,14 @@ from .user_views import *
 from app.permissions import (IsAdminOrStaff, IsStudent)  # Maxsus ruxsat sinflarifrom rest_framework.permissions import IsAuthenticated  # Autentifikatsiyadan o‘tgan foydalanuvchilar uchun ruxsat
 
 
+def _own_student_or_403(viewset, request):
+    """Talaba faqat o'z ma'lumotlarini ko'ra olishi uchun tekshiruv."""
+    student = viewset.get_object()
+    if student.user_id != request.user.id:
+        return student, Response({"error": "Faqat o'zingizning ma'lumotlaringizni ko'ra olasiz"}, status=403)
+    return student, None
+
+
 class StudentViewSet(ModelViewSet):  # Student uchun CRUD operatsiyasi sinfi
     queryset = Student.objects.all()  # barcha Studentlarni olish
     serializer_class = StudentSerializer  # Student uchun Studentserializerni ishlatish
@@ -138,7 +146,9 @@ class StudentViewSet(ModelViewSet):  # Student uchun CRUD operatsiyasi sinfi
     @action(detail=True, methods=['get'], permission_classes=[IsStudent])
     @swagger_auto_schema(operation_description="Talaba Davomatini ko'rish")  # swaggerga qo'shish
     def attendance(self, request, pk=None):  # talabaga davomatini qaytarish uchun fuksiya
-        student = self.get_object()  # Ayni student Ma'lumotini olish
+        student, denied = _own_student_or_403(self, request)  # faqat o'z ma'lumotlari
+        if denied:
+            return denied
         attendance = student.attendance.all()  # Studentga tegishli davomatlar
         serializer = AttendanceSerializer(attendance, many=True)  # to'lovlarni Json formatga o'tkazish
         return Response(serializer.data)  # JSON formatda javob qaytarish
@@ -175,7 +185,9 @@ class StudentViewSet(ModelViewSet):  # Student uchun CRUD operatsiyasi sinfi
     @action(detail=True, methods=['get'], permission_classes=[IsStudent])
     @swagger_auto_schema(operation_description="Talaba To'lovlarini ko'rish")  # swaggerga qo'shish
     def payments(self, request, pk=None):  # talabaga to'lovlarini qaytarish uchun fuksiya
-        student = self.get_object()  # Ayni student Ma'lumotini olish
+        student, denied = _own_student_or_403(self, request)  # faqat o'z ma'lumotlari
+        if denied:
+            return denied
         payments = student.payments.all()  # Studentga tegishli to'lovlarni
         serializer = PaymentSerializer(payments, many=True)  # to'lovlarni Json formatga o'tkazish
         return Response(serializer.data)  # JSON formatda javob qaytarish
@@ -184,7 +196,9 @@ class StudentViewSet(ModelViewSet):  # Student uchun CRUD operatsiyasi sinfi
     @swagger_auto_schema(operation_description="Talaba Uyga vazifasini ko'rish")  # swaggerga qo'shish
     @action(detail=True, methods=['get'], permission_classes=[IsStudent])
     def assignment(self, request, pk=None):  # talabaga vazifalarini qaytarish uchun fuksiya
-        student = self.get_object()  # Ayni student Ma'lumotini olish
+        student, denied = _own_student_or_403(self, request)  # faqat o'z ma'lumotlari
+        if denied:
+            return denied
         assignment = Assignment.objects.filter(group__in=student.group.all())  # Studentga tegishli vazifalarni
         serializer = AssignmentSerializer(assignment, many=True)  # vazifalarni Json formatga o'tkazish
         return Response(serializer.data)  # JSON formatda javob qaytarish
@@ -192,7 +206,7 @@ class StudentViewSet(ModelViewSet):  # Student uchun CRUD operatsiyasi sinfi
     # Salom funksiyasi
     @swagger_auto_schema(operation_description="Salom berish")
     @action(detail=True, methods=['get'], permission_classes=[IsStudent])
-    def hello(self, pk=None):
+    def hello(self, request, pk=None):
         student = Student.objects.count()
         serialzer = {"Student soni": student}
         return Response(serialzer)

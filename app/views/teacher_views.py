@@ -6,6 +6,15 @@ class TeacherViewSet(ModelViewSet):  # Teacher uchun CRUD operatsiyasi sinfi
     serializer_class = TeacherSerializer  # Teacher uchun teacherserializerni ishlatish
     permission_classes = [IsAuthenticated, IsAdminOrStaff]  # Faqat Admin yoki Staff uchun ruxsat
 
+    def get_object(self):
+        # O'qituvchi faqat o'z profili bilan ishlay oladi (admin/staff hammasini ko'radi)
+        obj = super().get_object()
+        u = self.request.user
+        if not (u.is_admin or u.is_staff) and obj.user_id != u.id:
+            from rest_framework.exceptions import PermissionDenied
+            raise PermissionDenied("Faqat o'zingizning profilingiz bilan ishlay olasiz")
+        return obj
+
 
     @swagger_auto_schema(operation_description="Teacherlar ro'ysatini olish")  # Get so'rovi uxhun swagger izohi
     def list(self, request, *args, **kwargs):  # Teacherlar ro'yxatini olish
@@ -37,11 +46,12 @@ class TeacherViewSet(ModelViewSet):  # Teacher uchun CRUD operatsiyasi sinfi
     @swagger_auto_schema(operation_description="O'qituvchini bir guruhidagi studentlar ro'yxati")
     def students(self, request, pk=None):  # guruhdagi studentlar ro'yxatini olish
         teacher = self.get_object()  # joriy teacher ni olish
-        if not pk:
-            return Response({"error": "Guruh ID kiritilishi kerak"},
+        group_id = request.query_params.get('group')  # /teachers/<id>/students/?group=<group_id>
+        if not group_id:
+            return Response({"error": "Guruh ID kiritilishi kerak (?group=<id>)"},
                             status=400)  # xato xabarini berish
         # Guruhni teacher va group_id bo‘yicha filtrlang
-        group = GroupStudent.objects.filter(id=pk, teacher=teacher).first()
+        group = GroupStudent.objects.filter(id=group_id, teacher=teacher).first()
         if not group:
             return Response({"error": "Guruh topilmadi yoki bu guruh sizga tegishli emas"},
                             status=404)

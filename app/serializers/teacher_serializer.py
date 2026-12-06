@@ -36,7 +36,7 @@ class TeacherSerializer(serializers.ModelSerializer):
         # Bo'limlarni yangilash:
         instance.departments.set(validated_data.get('departments', instance.departments.all()))
         # Courslarni yangilash
-        instance.course.set(validated_data.get('course', instance.departments.all()))
+        instance.course.set(validated_data.get('course', instance.course.all()))
         instance.descriptions = validated_data.get('descriptions', instance.descriptions)  # tavsifni yangilash
         instance.save()  # o'zgarishlarni saqlash
         return instance  # o'zgargan Teacher ma'lumotlarini qaytarish
